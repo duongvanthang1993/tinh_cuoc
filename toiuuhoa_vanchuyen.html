@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>tinh chi phi</h2>
+<div id="tinhchiphi"></div>
+<button onclick="calculateShippingFee()">tinh chi phi</button>
+<script>
+
+    function calculateShippingFee() {
+        let input = prompt("Nhập loại dịch vụ bạn muốn (STANDARD, EXPRESS, SAME_DAY):");
+        let can_nang = Number(prompt("nhap ma dc vao"));
+        let baseFee = 0;   // Giá nền
+        let surcharge = 0;
+        switch (input) {
+            case "STANDARD":
+                baseFee = 20000;
+                break;
+            case "EXPRESS":
+                baseFee = 40000;
+                break;
+            case "SAME_DAY":
+                baseFee = 80000;
+                break;
+            default:
+                document.getElementById("tinhchiphi").innerText ="dich vu khong ton tai";
+                return;
+
+        }
+
+
+        if (can_nang < 5) {
+            surcharge = 0;
+        } else {
+            if (can_nang <= 20) {
+                surcharge = 10000;
+            } else {
+                surcharge = 50000;
+            }
+        }
+        let tongTien = baseFee + surcharge;
+        document.getElementById("tinhchiphi").innerText = "Tổng phí là: " + tongTien + " VNĐ";
+    }
+
+
+</script>
+</body>
+</html>

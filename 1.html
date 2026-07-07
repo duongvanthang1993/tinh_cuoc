@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tính phí</title>
+</head>
+<body>
+<h2>Tính chi phí</h2>
+<div id="tinhchiphi"></div>
+<button onclick="calculateShippingFee()">Tính chi phí</button>
+
+<script>
+    function calculateShippingFee() {
+        // Mọi thứ PHẢI nằm trong này
+        let input = prompt("Nhập loại dịch vụ (STANDARD, EXPRESS, SAME_DAY):");
+        let can_nang = Number(prompt("Nhập cân nặng (kg):"));
+
+        let baseFee = 0;
+        let surcharge = 0;
+
+        // 1. Switch xử lý giá nền
+        switch (input) {
+            case "STANDARD":
+                baseFee = 20000;
+                break;
+            case "EXPRESS":
+                baseFee = 40000;
+                break;
+            case "SAME_DAY":
+                baseFee = 80000; // Đã sửa: dùng số thay vì chuỗi
+                break;
+            default:
+                document.getElementById("tinhchiphi").innerText = "Lỗi: Dịch vụ không tồn tại!";
+                return; // Dừng lại ở đây, không chạy xuống dưới nữa
+        }
+
+        // 2. If-else xử lý phụ phí
+        if (can_nang < 5) {
+            surcharge = 0;
+        } else if (can_nang <= 20) {
+            surcharge = 10000;
+        } else {
+            surcharge = 50000;
+        }
+
+        // 3. Tính tổng và hiển thị (Vẫn nằm trong hàm)
+        let tongTien = baseFee + surcharge;
+        document.getElementById("tinhchiphi").innerText = "Tổng phí là: " + tongTien + " VNĐ";
+    }
+</script>
+</body>
+</html>
